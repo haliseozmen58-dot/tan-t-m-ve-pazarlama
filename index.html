@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Sınıf Pazarlama ve Tanıtım — Yaratıcı Ajans Stüdyosu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand-area">
+      <div class="logo-badge">8. SINIF</div>
+      <div>
+        <h1>Pazarlama ve Tanıtım — Ajans Stüdyosu</h1>
+        <p>14 Öğrenci • 7 Ekip • Yatay A4 Çıktı & Akıllı Tahta Modu</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="timer-box">
+        <span id="timer-display">20:00</span>
+        <button id="timer-toggle" class="btn btn-sm">Başlat</button>
+        <button id="timer-reset" class="btn btn-sm btn-ghost">Sıfırla</button>
+      </div>
+      <button id="shuffle-btn" class="btn btn-secondary">Öğrencileri Karıştır</button>
+      <button id="edit-roster-btn" class="btn btn-secondary">Sınıf Listesi</button>
+      <button id="print-btn" class="btn btn-primary">Yazdır / PDF (7 Yatay A4)</button>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs no-print" id="sheet-tabs"></nav>
+
+  <!-- Sınıf Listesi Düzenleme Modalı -->
+  <div id="roster-modal" class="modal hidden no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Sınıf Listesi (14 Öğrenci)</h2>
+        <button id="close-modal" class="btn btn-sm btn-ghost">Kapat ✕</button>
+      </div>
+      <p class="modal-desc">Her satıra <strong>Sınıf No - Adı Soyadı</strong> formatında 14 öğrenci giriniz. Otomatik olarak 2'şerli 7 çalışma sayfasına dağıtılır.</p>
+      <textarea id="roster-input" rows="14"></textarea>
+      <div class="modal-footer">
+        <button id="save-roster" class="btn btn-primary">Listeyi Kaydet ve Dağıt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Çalışma Kağıtları Konteyneri (Ekranda aktif sayfa, yazdırmada tüm 7 yatay sayfa) -->
+  <main id="sheets-container"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

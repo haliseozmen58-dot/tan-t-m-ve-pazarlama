@@ -1,0 +1,717 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-dark: #0b1120;
+  --surface: #111827;
+  --card-bg: #162033;
+  --border-subtle: #28354d;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  /* Neon Bölme Renkleri */
+  --neon-pink: #ff007f;
+  --neon-pink-soft: rgba(255, 0, 127, 0.14);
+
+  --neon-cyan: #00e5ff;
+  --neon-cyan-soft: rgba(0, 229, 255, 0.14);
+
+  --neon-green: #39ff14;
+  --neon-green-soft: rgba(57, 255, 20, 0.14);
+
+  --neon-orange: #ff6700;
+  --neon-orange-soft: rgba(255, 103, 0, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at top right, #172554, var(--bg-dark) 55%);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Üst Araç Çubuğu */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-badge {
+  font-family: 'Fredoka', sans-serif;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-orange));
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 16px rgba(255, 0, 127, 0.45);
+}
+
+.brand-area h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.brand-area p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.timer-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+#timer-display {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  min-width: 58px;
+  text-align: center;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00e5ff, #2563eb);
+  color: #051024;
+  box-shadow: 0 4px 14px rgba(0, 229, 255, 0.35);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: #e2e8f0;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Sayfa Sekmeleri */
+.sheet-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px 4px;
+}
+
+.tab-btn {
+  background: var(--card-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  background: var(--neon-cyan);
+  color: #071326;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+}
+
+/* Ana Çalışma Kağıdı (Yatay A4 Oranlı) */
+#sheets-container {
+  max-width: 1340px;
+  margin: 14px auto 40px;
+  padding: 0 20px;
+}
+
+.worksheet {
+  display: none;
+  background: var(--surface);
+  border: 2px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.worksheet.active {
+  display: block;
+}
+
+.ws-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(90deg, #1e293b, #0f172a);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+}
+
+.ws-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff;
+}
+
+.ws-project-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 560px;
+}
+
+.ws-project-input label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  white-space: nowrap;
+}
+
+.ws-project-input input {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+/* Ana Grid: Sol Öğrenci Listesi + Sağ 4 Neon Bölme */
+.ws-main-grid {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* Sol Kolon: Öğrenci Listesi */
+.student-panel {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-banner {
+  background: #1e3a8a;
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 9px;
+  letter-spacing: 0.5px;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table th {
+  background: #0f172a;
+  color: #cbd5e1;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.student-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.student-table td:first-child {
+  text-align: center;
+  width: 72px;
+  color: var(--neon-cyan);
+  font-weight: 800;
+}
+
+.student-table input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+.student-table input:focus {
+  outline: 1px dashed var(--neon-cyan);
+  border-radius: 4px;
+}
+
+.teacher-notes {
+  padding: 12px;
+  margin-top: auto;
+  background: rgba(15, 23, 42, 0.5);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-notes h4 {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.note-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-row input {
+  width: 115px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 4px 6px;
+  color: #fff;
+  font-size: 11px;
+}
+
+/* Sağ Kolon: 4 Neon Bölme Yan Yana */
+.neon-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.neon-box {
+  background: var(--card-bg);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+.neon-box-header {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px 8px;
+  letter-spacing: 0.6px;
+}
+
+.neon-box-hint {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 7px 8px;
+  line-height: 1.35;
+}
+
+.neon-box-body {
+  padding: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.neon-box-body textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 195px;
+  background: rgba(11, 17, 32, 0.65);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+}
+
+/* Neon Renk Temaları */
+.box-marka {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 18px rgba(255, 0, 127, 0.18);
+}
+.box-marka .neon-box-header {
+  background: var(--neon-pink);
+  color: #ffffff;
+}
+.box-marka .neon-box-hint {
+  background: var(--neon-pink-soft);
+  color: #ff80bf;
+}
+
+.box-logo {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+}
+.box-logo .neon-box-header {
+  background: var(--neon-cyan);
+  color: #061326;
+}
+.box-logo .neon-box-hint {
+  background: var(--neon-cyan-soft);
+  color: #7ceeff;
+}
+
+.box-slogan {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.18);
+}
+.box-slogan .neon-box-header {
+  background: var(--neon-green);
+  color: #061326;
+}
+.box-slogan .neon-box-hint {
+  background: var(--neon-green-soft);
+  color: #9eff8a;
+}
+
+.box-senaryo {
+  border-color: var(--neon-orange);
+  box-shadow: 0 0 18px rgba(255, 103, 0, 0.18);
+}
+.box-senaryo .neon-box-header {
+  background: var(--neon-orange);
+  color: #ffffff;
+}
+.box-senaryo .neon-box-hint {
+  background: var(--neon-orange-soft);
+  color: #ffb380;
+}
+
+/* Logo Çizim Alanı */
+.canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+
+.logo-canvas {
+  width: 100%;
+  height: 165px;
+  background: #0b1120;
+  border: 1px dashed rgba(0, 229, 255, 0.45);
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvas-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.color-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+.clear-canvas-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Alt Bölüm: Kısa Tanıtım */
+.summary-section {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.summary-header {
+  background: linear-gradient(90deg, #1e293b, #1e3a8a);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+}
+
+.summary-section textarea {
+  width: 100%;
+  min-height: 76px;
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.modal-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+#roster-input {
+  width: 100%;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.modal-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .ws-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .neon-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* YATAY A4 YAZDIRMA AYARLARI (HER SAYFAYA 1 ÇALIŞMA FORMU) */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #sheets-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .worksheet {
+    display: block !important;
+    background: #ffffff !important;
+    border: 2px solid #1e293b !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+    height: 190mm;
+  }
+
+  .worksheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .ws-header {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    padding: 8px 14px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .ws-project-input input {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .ws-main-grid {
+    grid-template-columns: 235px 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .student-panel,
+  .neon-box,
+  .summary-section {
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .student-table th {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+
+  .student-table td {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .student-table td:first-child {
+    color: #1d4ed8 !important;
+  }
+
+  .teacher-notes {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  .note-row input {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .neon-box-body {
+    min-height: 175px !important;
+  }
+
+  .neon-box-body textarea,
+  .summary-section textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px dashed #94a3b8 !important;
+  }
+
+  .logo-canvas {
+    background: #ffffff !important;
+    border: 1.5px dashed #0284c7 !important;
+    height: 155px !important;
+  }
+
+  .canvas-tools {
+    display: none !important;
+  }
+
+  .summary-section textarea {
+    min-height: 62px !important;
+  }
+}
